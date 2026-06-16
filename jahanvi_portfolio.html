@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jahanvi Singh — AI Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #050508;
+  --surface: #0d0d14;
+  --card: #111118;
+  --border: rgba(255,255,255,0.07);
+  --violet: #8b5cf6;
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --cyan: #06b6d4;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --text: #e2e2f0;
+  --muted: #6b6b8a;
+  --white: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* NOISE TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  padding: 0 48px;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(5,5,8,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+}
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--violet), var(--pink));
+  color: white !important;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+.nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ANIMATED GRADIENT BLOBS */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+.blob-1 { width: 500px; height: 500px; background: #8b5cf6; top: -100px; left: -100px; animation-delay: 0s; }
+.blob-2 { width: 400px; height: 400px; background: #ec4899; top: 200px; right: -100px; animation-delay: -3s; }
+.blob-3 { width: 300px; height: 300px; background: #06b6d4; bottom: -100px; left: 40%; animation-delay: -6s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+.hero-content { max-width: 780px; position: relative; z-index: 1; }
+
+.available-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 100px;
+  padding: 6px 16px 6px 10px;
+  font-size: 12px;
+  color: #34d399;
+  font-weight: 600;
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.dot {
+  width: 8px; height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: blink 1.5s ease-in-out infinite;
+  box-shadow: 0 0 8px #10b981;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px #10b981; }
+  50% { opacity: 0.5; box-shadow: 0 0 2px #10b981; }
+}
+
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(44px, 6.5vw, 76px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -3px;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.grad-text {
+  background: linear-gradient(135deg, #a78bfa 0%, #ec4899 50%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 560px;
+  margin: 20px 0 40px;
+  line-height: 1.7;
+}
+.hero-sub strong { color: #a78bfa; font-weight: 600; }
+
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-grad {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  color: white;
+  padding: 15px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.25s;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+}
+.btn-grad:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(139, 92, 246, 0.5); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--text);
+  padding: 15px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  transition: all 0.25s;
+  backdrop-filter: blur(10px);
+}
+.btn-outline:hover { border-color: rgba(139,92,246,0.5); color: #a78bfa; background: rgba(139,92,246,0.05); }
+
+/* STATS */
+.stats-row {
+  display: flex;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+}
+.stat-item {}
+.stat-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+}
+.stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* SECTION BASE */
+section { padding: 96px 48px; position: relative; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 12px;
+}
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 56px;
+}
+
+/* SERVICES */
+.services-bg { background: linear-gradient(180deg, var(--bg) 0%, #0a0a12 100%); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.svc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+  cursor: default;
+}
+.svc::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 20px 20px 0 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.svc:hover { transform: translateY(-4px); border-color: rgba(139,92,246,0.3); }
+.svc:hover::before { opacity: 1; }
+.svc-1::before { background: linear-gradient(90deg, #7c3aed, #a855f7); }
+.svc-2::before { background: linear-gradient(90deg, #ec4899, #f59e0b); }
+.svc-3::before { background: linear-gradient(90deg, #06b6d4, #10b981); }
+.svc-4::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+.svc-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+.svc-1 .svc-icon { background: rgba(124,58,237,0.15); }
+.svc-2 .svc-icon { background: rgba(236,72,153,0.15); }
+.svc-3 .svc-icon { background: rgba(6,182,212,0.15); }
+.svc-4 .svc-icon { background: rgba(245,158,11,0.15); }
+.svc h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.svc p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.svc-price {
+  margin-top: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #10b981;
+}
+
+/* PROJECTS */
+.projects-bg { background: var(--bg); }
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.project-card:hover { border-color: rgba(168,85,247,0.4); transform: translateY(-3px); }
+
+.project-header {
+  padding: 48px 48px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: start;
+}
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.2);
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+.project-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+.project-card p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 24px;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.tag {
+  background: rgba(139,92,246,0.1);
+  border: 1px solid rgba(139,92,246,0.2);
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+.tag-cyan { background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.2); color: #67e8f9; }
+.tag-green { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.2); color: #34d399; }
+.tag-pink { background: rgba(236,72,153,0.1); border-color: rgba(236,72,153,0.2); color: #f9a8d4; }
+
+.project-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 32px 48px 48px;
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+}
+.feat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.feat-icon {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.feat-v { background: rgba(124,58,237,0.15); }
+.feat-c { background: rgba(6,182,212,0.15); }
+.feat-g { background: rgba(16,185,129,0.15); }
+
+.project-side { text-align: right; }
+.match-score {
+  background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(236,72,153,0.1));
+  border: 1px solid rgba(139,92,246,0.2);
+  border-radius: 20px;
+  padding: 28px;
+  text-align: center;
+  min-width: 160px;
+}
+.score-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.score-label { font-size: 11px; color: var(--muted); margin-top: 6px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* EXPERIENCE */
+.exp-bg { background: linear-gradient(180deg, #0a0a12 0%, var(--bg) 100%); }
+.exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.exp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.exp-card:hover { transform: translateY(-4px); border-color: rgba(139,92,246,0.3); }
+.exp-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.exp-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.exp-company { font-size: 13px; color: var(--violet); font-weight: 600; margin-bottom: 12px; }
+.exp-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* SKILLS */
+.skills-bg { background: var(--bg); }
+.skills-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.skill-group {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+.skill-cat {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.cat-purple { color: #a78bfa; }
+.cat-cyan { color: #67e8f9; }
+.cat-green { color: #34d399; }
+.cat-pink { color: #f9a8d4; }
+.skill-pills { display: flex; flex-direction: column; gap: 8px; }
+.pill {
+  font-size: 13px;
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.dot-purple { background: #a78bfa; }
+.dot-cyan { background: #67e8f9; }
+.dot-green { background: #34d399; }
+.dot-pink { background: #f9a8d4; }
+
+/* SCREENINGS PASSED */
+.screens-bg { background: linear-gradient(135deg, rgba(124,58,237,0.03), rgba(236,72,153,0.03)); }
+.screens-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.screen-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.screen-card:hover { transform: translateY(-3px); border-color: rgba(16,185,129,0.3); }
+.check { font-size: 28px; margin-bottom: 10px; }
+.screen-card h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.screen-card p { font-size: 12px; color: var(--muted); }
+
+/* CONTACT */
+.contact-bg { background: var(--bg); }
+.contact-inner {
+  background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(236,72,153,0.08));
+  border: 1px solid rgba(139,92,246,0.2);
+  border-radius: 28px;
+  padding: 72px 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-inner::before {
+  content: '';
+  position: absolute;
+  top: -150px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 400px;
+  background: radial-gradient(circle, rgba(124,111,247,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-inner h2 { margin-bottom: 16px; }
+.contact-inner .section-desc { margin: 0 auto 44px; text-align: center; max-width: 460px; }
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 32px;
+  color: #a78bfa;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  margin-bottom: 36px;
+}
+.contact-email:hover { border-color: rgba(139,92,246,0.4); background: rgba(139,92,246,0.08); }
+.contact-note { font-size: 13px; color: var(--muted); margin-top: 24px; }
+.contact-note span { color: #34d399; font-weight: 600; }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 28px 48px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+footer strong { color: #a78bfa; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); }
+
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .stats-row { gap: 24px; flex-wrap: wrap; }
+  section { padding: 64px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .project-header { grid-template-columns: 1fr; }
+  .project-side { display: none; }
+  .project-features { grid-template-columns: 1fr; padding: 24px; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .skills-wrap { grid-template-columns: repeat(2, 1fr); }
+  .screens-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-inner { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JS.</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact" class="nav-cta">Hire Me ✦</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-content">
+    <div class="available-badge"><span class="dot"></span> Available for work</div>
+    <h1>Building AI that<br><span class="grad-text">actually works.</span></h1>
+    <p class="hero-sub">
+      I'm <strong>Jahanvi Singh</strong> — an AI Developer & BCA Graduate from India. I build intelligent chatbots, automation systems, and AI-powered tools that help businesses save time and grow.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-grad">✦ Work with me</a>
+      <a href="https://huggingface.co/spaces/Jahanvi14/SmartHire" target="_blank" class="btn-outline">View Live Project →</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">AI Projects Shipped</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">82%</div>
+        <div class="stat-label">ML Model Accuracy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Certifications & Screenings</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">48h</div>
+        <div class="stat-label">Delivery Time</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services-bg">
+  <div class="section-inner">
+    <div class="eyebrow">What I Build</div>
+    <h2>AI solutions for<br>real businesses.</h2>
+    <p class="section-desc">From chatbots to full automation systems — I deliver AI tools that save time, reduce costs, and actually make sense for your business.</p>
+    <div class="services-grid">
+      <div class="svc svc-1">
+        <div class="svc-icon">🤖</div>
+        <h3>AI Chatbots & Assistants</h3>
+        <p>Custom AI chatbots for your website that qualify leads, answer FAQs, and handle customer queries 24/7 — powered by OpenAI or Claude API.</p>
+        <div class="svc-price">Starting at $100</div>
+      </div>
+      <div class="svc svc-2">
+        <div class="svc-icon">⚡</div>
+        <h3>Business Automation</h3>
+        <p>Automate repetitive workflows using Python — email sorting, data entry, report generation, form processing, and more.</p>
+        <div class="svc-price">Starting at $80</div>
+      </div>
+      <div class="svc svc-3">
+        <div class="svc-icon">🔗</div>
+        <h3>AI API Integration</h3>
+        <p>Connect OpenAI, Claude, or any AI model into your existing website, app, or CRM. I handle the backend so you can focus on your product.</p>
+        <div class="svc-price">Starting at $120</div>
+      </div>
+      <div class="svc svc-4">
+        <div class="svc-icon">📊</div>
+        <h3>Data Analysis & ML Models</h3>
+        <p>Turn raw data into clear business insights using Python, Pandas, and Scikit-learn. I build predictive models tailored to your industry.</p>
+        <div class="svc-price">Starting at $90</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="work" class="projects-bg">
+  <div class="section-inner">
+    <div class="eyebrow">Featured Work</div>
+    <h2>Projects that prove it.</h2>
+    <p class="section-desc">Real AI applications built from scratch, deployed live, and solving actual problems.</p>
+
+    <!-- SmartHire -->
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-badge">✦ Live on HuggingFace</div>
+          <h3>SmartHire AI</h3>
+          <p>An AI-powered Resume Screening & Job Matching System built as my BCA Final Year Project. Uses NLP and Machine Learning to automatically match resumes with job descriptions, identify skill gaps, and rank candidates — helping both job seekers and recruiters save hours of manual work.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag tag-cyan">NLP / TF-IDF</span>
+            <span class="tag tag-cyan">Cosine Similarity</span>
+            <span class="tag tag-green">HuggingFace</span>
+            <span class="tag tag-pink">NLTK</span>
+            <span class="tag">Scikit-learn</span>
+          </div>
+          <a href="https://huggingface.co/spaces/Jahanvi14/SmartHire" target="_blank" class="btn-grad" style="display:inline-flex;">View Live Demo →</a>
+        </div>
+        <div class="project-side">
+          <div class="match-score">
+            <div class="score-num">95%</div>
+            <div class="score-label">Match Accuracy</div>
+          </div>
+        </div>
+      </div>
+      <div class="project-features">
+        <div class="feat"><div class="feat-icon feat-v">🎯</div> Real-time % match score between resume & job description</div>
+        <div class="feat"><div class="feat-icon feat-c">🔍</div> AI-powered skill gap analysis with color-coded results</div>
+        <div class="feat"><div class="feat-icon feat-g">📋</div> Bulk recruiter mode — rank multiple candidates instantly</div>
+        <div class="feat"><div class="feat-icon feat-v">📄</div> PDF upload + direct text input supported</div>
+        <div class="feat"><div class="feat-icon feat-c">💡</div> Personalized AI suggestions to improve resume</div>
+        <div class="feat"><div class="feat-icon feat-g">🌐</div> Fully deployed and accessible worldwide</div>
+      </div>
+    </div>
+
+    <!-- COVID + Loan -->
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-badge" style="background:rgba(6,182,212,0.1);border-color:rgba(6,182,212,0.2);color:#67e8f9;">📊 Data Science Internship — Internship Studio</div>
+          <h3>COVID-19 Analysis + Loan Prediction</h3>
+          <p>A two-part data science project: deep exploratory analysis of COVID-19 global datasets to uncover patterns and trends, plus a Logistic Regression model that predicts loan eligibility for applicants with <strong style="color:#34d399">82% accuracy</strong>.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag tag-cyan">Pandas</span>
+            <span class="tag tag-cyan">Matplotlib</span>
+            <span class="tag tag-green">Scikit-learn</span>
+            <span class="tag tag-green">Logistic Regression</span>
+            <span class="tag tag-pink">EDA</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="match-score">
+            <div class="score-num">82%</div>
+            <div class="score-label">Model Accuracy</div>
+          </div>
+        </div>
+      </div>
+      <div class="project-features">
+        <div class="feat"><div class="feat-icon feat-v">🦠</div> Full EDA on COVID-19 global trends and patterns</div>
+        <div class="feat"><div class="feat-icon feat-c">💰</div> Loan approval prediction using Logistic Regression</div>
+        <div class="feat"><div class="feat-icon feat-g">📈</div> Data visualization with Matplotlib & Seaborn</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-bg">
+  <div class="section-inner">
+    <div class="eyebrow">Experience</div>
+    <h2>Where I've worked.</h2>
+    <p class="section-desc">Real-world AI experience from day one of graduating.</p>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-num">AI</div>
+        <h3>AI Evaluator</h3>
+        <div class="exp-company">Outlier AI · Remote</div>
+        <p>Evaluated and rated large language model responses for quality, accuracy, and safety. Worked on Python, SQL, and Hindi language AI training tasks using RLHF methodology.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">DS</div>
+        <h3>Data Science Intern</h3>
+        <div class="exp-company">Internship Studio · Remote</div>
+        <p>Built real-world ML models and performed exploratory data analysis. Delivered a loan prediction system with 82% accuracy and a COVID-19 data analysis project.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">BCA</div>
+        <h3>Bachelor of Computer Applications</h3>
+        <div class="exp-company">Sri Dev Suman Uttarakhand University · 2023–2026</div>
+        <p>Graduated with a focus on AI, ML, NLP, and web development. Final year project SmartHire deployed live on HuggingFace Spaces.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg">
+  <div class="section-inner">
+    <div class="eyebrow">Skills</div>
+    <h2>My toolkit.</h2>
+    <p class="section-desc">Technologies I use to build AI solutions that work in the real world.</p>
+    <div class="skills-wrap">
+      <div class="skill-group">
+        <div class="skill-cat cat-purple">AI & Machine Learning</div>
+        <div class="skill-pills">
+          <div class="pill"><span class="pill-dot dot-purple"></span>NLP / TF-IDF</div>
+          <div class="pill"><span class="pill-dot dot-purple"></span>RLHF Evaluation</div>
+          <div class="pill"><span class="pill-dot dot-purple"></span>Scikit-learn</div>
+          <div class="pill"><span class="pill-dot dot-purple"></span>HuggingFace</div>
+          <div class="pill"><span class="pill-dot dot-purple"></span>OpenAI API</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-cat cat-cyan">Programming</div>
+        <div class="skill-pills">
+          <div class="pill"><span class="pill-dot dot-cyan"></span>Python</div>
+          <div class="pill"><span class="pill-dot dot-cyan"></span>SQL</div>
+          <div class="pill"><span class="pill-dot dot-cyan"></span>HTML / CSS</div>
+          <div class="pill"><span class="pill-dot dot-cyan"></span>JavaScript</div>
+          <div class="pill"><span class="pill-dot dot-cyan"></span>Flask</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-cat cat-green">Data & Analytics</div>
+        <div class="skill-pills">
+          <div class="pill"><span class="pill-dot dot-green"></span>Pandas</div>
+          <div class="pill"><span class="pill-dot dot-green"></span>Matplotlib</div>
+          <div class="pill"><span class="pill-dot dot-green"></span>EDA</div>
+          <div class="pill"><span class="pill-dot dot-green"></span>PyPDF2</div>
+          <div class="pill"><span class="pill-dot dot-green"></span>NLTK</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-cat cat-pink">Languages</div>
+        <div class="skill-pills">
+          <div class="pill"><span class="pill-dot dot-pink"></span>Hindi (Native)</div>
+          <div class="pill"><span class="pill-dot dot-pink"></span>English (Fluent)</div>
+          <div class="pill"><span class="pill-dot dot-pink"></span>Hindi AI Training</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCREENINGS PASSED -->
+<section class="screens-bg">
+  <div class="section-inner">
+    <div class="eyebrow">Verified Skills</div>
+    <h2>Screenings passed.</h2>
+    <p class="section-desc">Verified technical assessments from AI platforms — proof I know my stuff.</p>
+    <div class="screens-grid">
+      <div class="screen-card">
+        <div class="check">✅</div>
+        <h4>Python Screening</h4>
+        <p>Outlier AI · Verified</p>
+      </div>
+      <div class="screen-card">
+        <div class="check">✅</div>
+        <h4>SQL Screening</h4>
+        <p>Outlier AI · Verified</p>
+      </div>
+      <div class="screen-card">
+        <div class="check">✅</div>
+        <h4>Hindi Language Expert</h4>
+        <p>Outlier AI · Verified</p>
+      </div>
+      <div class="screen-card">
+        <div class="check">✅</div>
+        <h4>Function Calling Test</h4>
+        <p>Turing · Easy + Medium + Hard</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div class="eyebrow">Get in Touch</div>
+      <h2>Let's build something<br><span class="grad-text">amazing together.</span></h2>
+      <p class="section-desc">Got a business that needs an AI chatbot, automation tool, or data solution? I'd love to hear about your project. I respond within 24 hours.</p>
+      <a href="mailto:jahanvisigh1436@gmail.com" class="contact-email">
+        ✉️ jahanvisigh1436@gmail.com
+      </a>
+      <br>
+      <a href="mailto:jahanvisigh1436@gmail.com" class="btn-grad">Send me a message ✦</a>
+      <p class="contact-note">⚡ Fast delivery · <span>48-hour turnaround</span> on most projects · Remote-friendly</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>Jahanvi Singh</strong> · AI Developer · Made with 💜 from India</p>
+</footer>
+
+</body>
+</html>
