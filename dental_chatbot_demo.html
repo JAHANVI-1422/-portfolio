@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmileCare Dental — AI Assistant Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f4f8;
+  min-height: 100vh;
+}
+
+/* FAKE DENTAL WEBSITE BACKGROUND */
+.fake-website {
+  background: white;
+  min-height: 100vh;
+  position: relative;
+}
+
+.fake-nav {
+  background: #1a5276;
+  padding: 16px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fake-nav .logo {
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.fake-nav .logo span { color: #5dade2; }
+.fake-nav-links { display: flex; gap: 24px; }
+.fake-nav-links a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.fake-hero {
+  background: linear-gradient(135deg, #1a5276, #2980b9);
+  padding: 80px 48px;
+  text-align: center;
+  color: white;
+}
+.fake-hero h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+.fake-hero p { font-size: 18px; opacity: 0.85; max-width: 500px; margin: 0 auto; }
+
+.fake-content {
+  padding: 64px 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.fake-card {
+  background: white;
+  border: 1px solid #e8ecf0;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.fake-card .icon { font-size: 32px; margin-bottom: 14px; }
+.fake-card h3 { font-size: 17px; font-weight: 600; color: #1a5276; margin-bottom: 8px; }
+.fake-card p { font-size: 14px; color: #6b7280; line-height: 1.6; }
+
+/* DEMO BANNER */
+.demo-banner {
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.demo-banner span { opacity: 0.8; font-weight: 400; margin-left: 8px; }
+
+/* CHATBOT BUBBLE */
+#chat-bubble {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+}
+
+.bubble-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a5276, #2980b9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 4px 20px rgba(26, 82, 118, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.bubble-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(26, 82, 118, 0.5); }
+
+.notif-dot {
+  position: absolute;
+  top: 2px; right: 2px;
+  width: 16px; height: 16px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 2px solid white;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* CHAT WINDOW */
+#chat-window {
+  position: fixed;
+  bottom: 104px;
+  right: 28px;
+  width: 380px;
+  height: 560px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9998;
+  animation: slideUp 0.3s ease;
+}
+#chat-window.open { display: flex; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* CHAT HEADER */
+.chat-header {
+  background: linear-gradient(135deg, #1a5276, #2980b9);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chat-avatar {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.chat-header-info h4 { color: white; font-size: 15px; font-weight: 600; }
+.chat-header-info p { color: rgba(255,255,255,0.75); font-size: 12px; }
+.online-dot {
+  width: 8px; height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.close-btn {
+  margin-left: auto;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.close-btn:hover { background: rgba(255,255,255,0.25); }
+
+/* MESSAGES */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f8fafc;
+}
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
+
+.msg {
+  max-width: 82%;
+  animation: msgIn 0.25s ease;
+}
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg.bot { align-self: flex-start; }
+.msg.user { align-self: flex-end; }
+
+.msg-bubble {
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.msg.bot .msg-bubble {
+  background: white;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.msg.user .msg-bubble {
+  background: linear-gradient(135deg, #1a5276, #2980b9);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+.msg-time {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+.msg.user .msg-time { text-align: right; }
+
+/* QUICK REPLIES */
+.quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.qr-btn {
+  background: white;
+  border: 1.5px solid #2980b9;
+  color: #1a5276;
+  padding: 7px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.qr-btn:hover { background: #1a5276; color: white; }
+
+/* TYPING INDICATOR */
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  width: fit-content;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.typing span {
+  width: 7px; height: 7px;
+  background: #94a3b8;
+  border-radius: 50%;
+  animation: bounce 1.2s infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+/* INPUT */
+.chat-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: white;
+}
+#chat-input {
+  flex: 1;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  color: #1e293b;
+}
+#chat-input:focus { border-color: #2980b9; }
+#chat-input::placeholder { color: #94a3b8; }
+.send-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a5276, #2980b9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.send-btn:hover { transform: scale(1.08); }
+
+/* POWERED BY */
+.powered-by {
+  text-align: center;
+  padding: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+  background: white;
+  border-top: 1px solid #f1f5f9;
+}
+.powered-by strong { color: #7c3aed; }
+</style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div class="demo-banner">
+  🤖 AI Chatbot Demo — Built by Jahanvi Singh, AI Developer
+  <span>This chatbot can be added to your dental clinic website</span>
+</div>
+
+<!-- FAKE DENTAL WEBSITE -->
+<div class="fake-website">
+  <nav class="fake-nav">
+    <div class="logo">Smile<span>Care</span> Dental</div>
+    <div class="fake-nav-links">
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <div class="fake-hero">
+    <h1>Your Smile, Our Priority 🦷</h1>
+    <p>Expert dental care for the whole family. Book your appointment today and experience the difference.</p>
+  </div>
+
+  <div class="fake-content">
+    <div class="fake-card">
+      <div class="icon">🦷</div>
+      <h3>General Dentistry</h3>
+      <p>Routine cleanings, fillings, extractions, and complete oral health checkups for all ages.</p>
+    </div>
+    <div class="fake-card">
+      <div class="icon">✨</div>
+      <h3>Cosmetic Dentistry</h3>
+      <p>Teeth whitening, veneers, and smile makeovers to give you the confidence you deserve.</p>
+    </div>
+    <div class="fake-card">
+      <div class="icon">🚨</div>
+      <h3>Emergency Care</h3>
+      <p>Same-day emergency appointments available. We're here when you need us most.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT BUBBLE -->
+<div id="chat-bubble">
+  <button class="bubble-btn" onclick="toggleChat()">
+    💬
+    <div class="notif-dot"></div>
+  </button>
+</div>
+
+<!-- CHAT WINDOW -->
+<div id="chat-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🦷</div>
+    <div class="chat-header-info">
+      <h4>SmileCare Assistant</h4>
+      <p><span class="online-dot"></span>Online — Here to help!</p>
+    </div>
+    <button class="close-btn" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-messages" id="messages"></div>
+
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button class="send-btn" onclick="sendMessage()">➤</button>
+  </div>
+  <div class="powered-by">Powered by <strong>Jahanvi Singh AI</strong> • jahanvisigh1436@gmail.com</div>
+</div>
+
+<script>
+const RESPONSES = {
+  appointment: {
+    text: "I'd be happy to help you book an appointment! 📅\n\nPlease share:\n• Your name\n• Preferred date & time\n• Type of visit (checkup, cleaning, emergency, etc.)\n\nOur team will confirm within 2 hours!",
+    quick: ["Morning slots", "Evening slots", "Emergency visit"]
+  },
+  hours: {
+    text: "Our clinic hours are:\n\n🕘 Monday–Friday: 9 AM – 6 PM\n🕙 Saturday: 10 AM – 4 PM\n❌ Sunday: Closed\n\nFor emergencies outside hours, call us at (555) 123-4567.",
+    quick: ["Book appointment", "Emergency care"]
+  },
+  insurance: {
+    text: "Yes, we accept most major dental insurance plans! 🏥\n\nIncluding:\n• Delta Dental\n• Cigna\n• Aetna\n• MetLife\n• BlueCross BlueShield\n\nDon't see yours? Call us to verify — we work with 50+ providers.",
+    quick: ["Book appointment", "Payment options"]
+  },
+  cost: {
+    text: "Our pricing is transparent and affordable! 💰\n\n• Routine Checkup: $80–$150\n• Teeth Cleaning: $100–$200\n• Whitening: $300–$500\n• Emergency Visit: $150–$300\n\nWe also offer flexible payment plans. Insurance can cover most routine care!",
+    quick: ["Check insurance", "Book appointment"]
+  },
+  emergency: {
+    text: "🚨 Dental Emergency? We're here for you!\n\nFor immediate help, call us:\n📞 (555) 123-4567\n\nWe offer SAME-DAY emergency appointments for:\n• Severe toothache\n• Broken or chipped tooth\n• Lost filling or crown\n• Dental abscess\n\nDon't wait — dental emergencies get worse quickly!",
+    quick: ["Call now", "Book appointment"]
+  },
+  services: {
+    text: "We offer a full range of dental services! 🦷\n\n✅ General Dentistry (checkups, fillings, extractions)\n✅ Cosmetic Dentistry (whitening, veneers)\n✅ Orthodontics (braces, Invisalign)\n✅ Oral Surgery (wisdom teeth, implants)\n✅ Emergency Care (same-day)\n✅ Pediatric Dentistry (kids' dentistry)\n\nWhich service interests you?",
+    quick: ["Book appointment", "Check pricing", "Insurance info"]
+  },
+  location: {
+    text: "We're conveniently located at:\n\n📍 123 Smile Street, New York, NY 10001\n\n🚇 Near Times Square subway station\n🅿️ Free parking available\n\nNeed directions? Click here to open Google Maps!",
+    quick: ["Get directions", "Book appointment"]
+  },
+  default: {
+    text: "Great question! 😊 I can help you with:\n\n• 📅 Booking appointments\n• 🕘 Clinic hours & location\n• 💰 Pricing & insurance\n• 🦷 Our services\n• 🚨 Emergency care\n\nWhat would you like to know?",
+    quick: ["Book appointment", "Our services", "Clinic hours", "Emergency care"]
+  }
+};
+
+const WELCOME = {
+  text: "👋 Hi there! Welcome to SmileCare Dental!\n\nI'm your AI assistant — I can help you book appointments, answer questions about our services, insurance, pricing, and more.\n\nHow can I help you today?",
+  quick: ["Book appointment", "Clinic hours", "Insurance accepted", "Emergency care"]
+};
+
+let chatOpen = false;
+let welcomeShown = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chat-window');
+  if (chatOpen) {
+    win.classList.add('open');
+    document.querySelector('.notif-dot').style.display = 'none';
+    if (!welcomeShown) {
+      setTimeout(() => addBotMessage(WELCOME.text, WELCOME.quick), 400);
+      welcomeShown = true;
+    }
+  } else {
+    win.classList.remove('open');
+  }
+}
+
+function getTime() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function addBotMessage(text, quickReplies = []) {
+  const msgs = document.getElementById('messages');
+
+  // Typing indicator
+  const typing = document.createElement('div');
+  typing.className = 'msg bot';
+  typing.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    msgs.removeChild(typing);
+
+    const msg = document.createElement('div');
+    msg.className = 'msg bot';
+
+    let qrHTML = '';
+    if (quickReplies.length > 0) {
+      qrHTML = `<div class="quick-replies">${quickReplies.map(r => `<button class="qr-btn" onclick="handleQuickReply('${r}')">${r}</button>`).join('')}</div>`;
+    }
+
+    msg.innerHTML = `
+      <div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div>
+      ${qrHTML}
+      <div class="msg-time">${getTime()}</div>
+    `;
+    msgs.appendChild(msg);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1000);
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('messages');
+  const msg = document.createElement('div');
+  msg.className = 'msg user';
+  msg.innerHTML = `
+    <div class="msg-bubble">${text}</div>
+    <div class="msg-time">${getTime()}</div>
+  `;
+  msgs.appendChild(msg);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function getResponse(input) {
+  const lower = input.toLowerCase();
+  if (lower.includes('appointment') || lower.includes('book') || lower.includes('schedule')) return RESPONSES.appointment;
+  if (lower.includes('hour') || lower.includes('open') || lower.includes('time') || lower.includes('timing')) return RESPONSES.hours;
+  if (lower.includes('insurance') || lower.includes('cover') || lower.includes('plan')) return RESPONSES.insurance;
+  if (lower.includes('cost') || lower.includes('price') || lower.includes('fee') || lower.includes('payment') || lower.includes('charge')) return RESPONSES.cost;
+  if (lower.includes('emergency') || lower.includes('urgent') || lower.includes('pain') || lower.includes('broken')) return RESPONSES.emergency;
+  if (lower.includes('service') || lower.includes('offer') || lower.includes('treatment') || lower.includes('procedure')) return RESPONSES.services;
+  if (lower.includes('location') || lower.includes('address') || lower.includes('where') || lower.includes('direction')) return RESPONSES.location;
+  if (lower.includes('morning')) return { text: "We have morning slots available:\n\n⏰ 9:00 AM\n⏰ 10:00 AM\n⏰ 11:00 AM\n\nShall I book one for you? Please share your name and preferred date!", quick: ["Book now", "Evening slots"] };
+  if (lower.includes('evening')) return { text: "Evening slots available:\n\n⏰ 3:00 PM\n⏰ 4:30 PM\n⏰ 5:30 PM\n\nShall I book one for you? Please share your name and preferred date!", quick: ["Book now", "Morning slots"] };
+  return RESPONSES.default;
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addUserMessage(text);
+  input.value = '';
+
+  const response = getResponse(text);
+  addBotMessage(response.text, response.quick);
+}
+
+function handleQuickReply(text) {
+  addUserMessage(text);
+  const response = getResponse(text);
+  addBotMessage(response.text, response.quick);
+}
+
+// Auto open after 3 seconds
+setTimeout(() => {
+  if (!chatOpen) toggleChat();
+}, 3000);
+</script>
+</body>
+</html>
